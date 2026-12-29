@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>برنج مائده | خرید آنلاین برنج</title>
+<style>
+:root{--green:#176b45;--deep:#104b32;--mint:#edf7f0;--gold:#e5b84b;--ink:#202820;--muted:#6d786f;--line:#e7ece8;--bg:#f7f9f7}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0}
+.top{background:var(--deep);color:#fff;text-align:center;padding:9px 12px;font-size:12px}
+header{background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 2px 12px #163b2410}
+.nav{max-width:1180px;margin:auto;padding:15px 20px;display:flex;align-items:center;gap:22px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--deep);font-size:21px;white-space:nowrap}
+.logo-mark{width:42px;height:42px;border-radius:13px;background:var(--mint);display:grid;place-items:center;font-size:24px}
+.search{flex:1;display:flex;background:#f4f6f4;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.search input{flex:1;min-width:0;border:0;background:transparent;padding:13px;outline:none}
+.search button{background:var(--green);color:white;padding:0 18px}
+.cart{background:var(--mint);color:var(--deep);padding:12px 16px;border-radius:12px;font-weight:bold;white-space:nowrap}
+main{max-width:1180px;margin:24px auto;padding:0 20px}
+.hero{background:linear-gradient(105deg,#104b32,#21794e);border-radius:22px;color:white;min-height:250px;padding:38px;display:flex;align-items:center;justify-content:space-between;overflow:hidden;position:relative}
+.hero:after{content:"🌾";font-size:150px;opacity:.22;position:absolute;left:8%;top:20px;transform:rotate(-18deg)}
+.hero-content{position:relative;z-index:1;max-width:580px}
+.hero h1{font-size:clamp(25px,4vw,39px);margin:0 0 14px}
+.hero p{line-height:2;color:#e4f2e8;margin:0 0 22px}
+.primary{background:var(--gold);color:#35290d;padding:13px 22px;border-radius:11px;font-weight:800}
+.hero-tag{background:#ffffff1c;border:1px solid #ffffff3b;padding:11px 16px;border-radius:14px;position:relative;z-index:1}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 30px}
+.feature{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;align-items:center;gap:12px;font-size:13px}
+.feature b{display:block;font-size:14px;margin-bottom:5px}.feature span{color:var(--muted)}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:26px 0 16px}
+.section-head h2{font-size:21px;margin:0}.section-head small{color:var(--muted)}
+.categories{display:flex;gap:10px;overflow:auto;padding-bottom:5px}
+.chip{background:#fff;border:1px solid var(--line);padding:10px 17px;border-radius:999px;white-space:nowrap;color:#526057}
+.chip.active{background:var(--green);color:#fff;border-color:var(--green)}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:17px;overflow:hidden;transition:.2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px #153d2410}
+.photo{height:170px;background:linear-gradient(145deg,#f3f5e9,#e7efdf);display:grid;place-items:center;font-size:76px;position:relative}
+.tag{position:absolute;top:12px;right:12px;background:#fff2cf;color:#765716;padding:6px 9px;border-radius:8px;font-size:11px}
+.details{padding:15px}.details h3{margin:0 0 8px;font-size:16px}.desc{font-size:12px;color:var(--muted);min-height:34px;line-height:1.8}
+.price-row{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px}
+.price{font-weight:800;color:var(--deep)}.price small{font-weight:400;color:var(--muted);font-size:11px}
+.add{background:var(--mint);color:var(--deep);padding:9px 12px;border-radius:9px;font-weight:bold}
+.about{margin:34px 0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;line-height:2}
+footer{background:#123e2c;color:#e9f3ec;margin-top:40px;padding:28px 20px}
+.foot{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.muted{color:#c6d9cc;font-size:13px}
+.overlay{display:none;position:fixed;inset:0;background:#0007;z-index:10;justify-content:center;align-items:center;padding:15px}
+.modal{background:white;border-radius:18px;width:min(520px,100%);max-height:90vh;overflow:auto;padding:22px}
+.modal-head{display:flex;justify-content:space-between;align-items:center}.close{background:#f0f3f0;border-radius:8px;padding:7px 11px}
+.cart-list{margin:16px 0}.cart-item{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);gap:10px}
+.qty button{background:var(--mint);color:var(--deep);border-radius:6px;padding:5px 9px}.qty{display:flex;align-items:center;gap:8px}
+.total{display:flex;justify-content:space-between;font-weight:bold;padding:14px 0}
+.field{display:block;margin:12px 0;font-size:13px}.field input,.field textarea{display:block;width:100%;margin-top:7px;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit}
+.submit{width:100%;background:var(--green);color:white;padding:13px;border-radius:10px;font-weight:bold}
+.note{font-size:11px;color:var(--muted);line-height:1.8}
+@media(max-width:850px){.products{grid-template-columns:repeat(2,1fr)}.nav{gap:10px;flex-wrap:wrap}.search{order:3;flex-basis:100%}.features{grid-template-columns:1fr}.hero{padding:25px}.hero-tag{display:none}}
+@media(max-width:420px){main{padding:0 12px}.products{gap:10px}.photo{height:130px;font-size:60px}.details{padding:11px}.details h3{font-size:14px}.price-row{align-items:flex-start;flex-direction:column}.add{width:100%}.logo{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="top">🌾 کیفیت خوب، خرید آسان | سفارش آنلاین از برنج مائده</div>
+<header><div class="nav">
+ <a class="logo" href="#"><span class="logo-mark">🌾</span> برنج مائده</a>
+ <div class="search"><input id="search" placeholder="نام برنج مورد نظرت رو جستجو کن..."><button onclick="render()">جستجو</button></div>
+ <button class="cart" onclick="openProfile()">👤 حساب من</button><button class="cart" onclick="openAdmin()">⚙️ مدیریت فروشگاه</button><button class="cart" onclick="openCart()">🛒 سبد خرید <span id="count">۰</span></button>
+</div></header>
+<main>
+<section class="hero"><div class="hero-content">
+ <h1>عطر و طعم برنج ایرانی، در خریدی آسان</h1>
+ <p>انواع برنج را ببین، انتخاب کن و سفارش خودت را آنلاین ثبت کن.</p>
+ <button class="primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">مشاهده محصولات</button>
+ </div><div class="hero-tag">🍚 انتخابی خوش‌عطر برای سفره‌ی شما</div></section>
+<section class="features">
+ <div class="feature"><span>🚚</span><div><b>ارسال سفارش</b><span>هماهنگی ارسال با فروشگاه</span></div></div>
+ <div class="feature"><span>🌾</span><div><b>تنوع محصولات</b><span>انتخاب از میان انواع برنج</span></div></div>
+ <div class="feature"><span>☎️</span><div><b>پشتیبانی</b><span>پاسخ‌گویی به پرسش‌های شما</span></div></div>
+</section>
+<div class="section-head"><h2>دسته‌بندی محصولات</h2><small>محصول مورد نظرت را انتخاب کن</small></div>
+<div class="categories" id="categories">
+ <button class="chip active" onclick="setCategory('همه',this)">همه محصولات</button>
+ <button class="chip" onclick="setCategory('ایرانی',this)">برنج ایرانی</button>
+ <button class="chip" onclick="setCategory('خارجی',this)">برنج خارجی</button>
+ <button class="chip" onclick="setCategory('محبوب',this)">پرفروش‌ها</button>
+</div>
+<div class="section-head" id="products"><h2>محصولات برنج مائده</h2><small>قیمت‌ها نمونه هستند و باید ویرایش شوند</small></div>
+<div class="products" id="productGrid"></div>
+<section class="about"><h2>درباره برنج مائده</h2>
+<p>به فروشگاه آنلاین برنج مائده خوش آمدید. در اینجا می‌توانید محصولات را بررسی کنید و سفارش خود را ثبت کنید. برای تکمیل اطلاعات فروشگاه، شماره تماس، نشانی و شرایط ارسال را وارد کنید.</p></section>
+</main>
+<footer><div class="foot"><div><b>🌾 برنج مائده</b><p class="muted">خرید آسان برنج، فقط با چند کلیک</p></div><div><b>ارتباط با ما</b><p class="muted">شماره تماس: ۰۹۲۱۹۴۲۱۶۵۸</p><p class="muted">تبریز، شنب غازان، خیابان استاد شهریار، برنج مائده</p></div></div></footer>
+<div class="overlay" id="profileOverlay" onclick="if(event.target===this)closeProfile()"><div class="modal">
+ <div class="modal-head"><h2>ورود و اطلاعات مشتری</h2><button class="close" onclick="closeProfile()">بستن</button></div>
+ <p class="note">برای ثبت سفارش، نام، شماره تماس و نشانی تحویل را وارد کن. این نسخه کد تأیید پیامکی ارسال نمی‌کند.</p>
+ <label class="field">نام و نام خانوادگی<input id="profileName" placeholder="نام شما"></label>
+ <label class="field">شماره تلفن همراه<input id="profilePhone" inputmode="tel" placeholder="مثلاً 09123456789"></label>
+ <label class="field">نشانی کامل<input id="profileAddress" placeholder="استان، شهر، خیابان، پلاک و واحد"></label>
+ <label class="field">توضیحات آدرس (اختیاری)<textarea id="profileNote" rows="2" placeholder="توضیحات تحویل"></textarea></label>
+ <button class="submit" onclick="saveProfile()">ذخیره اطلاعات</button><p class="note" id="profileStatus"></p>
+ </div></div>
+<div class="overlay" id="adminOverlay" onclick="if(event.target===this)closeAdmin()"><div class="modal">
+ <div class="modal-head"><h2>مدیریت فروشگاه مائده</h2><button class="close" onclick="closeAdmin()">بستن</button></div>
+ <p class="note">در این پیش‌نمایش، تغییرات فقط در همین مرورگر ذخیره می‌شوند و هنوز برای مشتریان دیگر قابل مشاهده نیستند.</p>
+ <div id="adminProducts"></div>
+ <h3>افزودن محصول جدید</h3>
+ <label class="field">نام محصول<input id="newName" placeholder="مثلاً برنج شیرودی"></label>
+ <label class="field">دسته‌بندی<select id="newCat"><option>ایرانی</option><option>خارجی</option></select></label>
+ <label class="field">توضیحات<input id="newDesc" placeholder="توضیح کوتاه محصول"></label>
+ <label class="field">قیمت هر کیلو (تومان)<input id="newPrice" type="number" min="0" placeholder="مثلاً ۱۸۰۰۰۰"></label>
+ <button class="submit" onclick="addProduct()">افزودن محصول</button>
+ <p class="note">برای فعال شدن پنل آنلاینِ مشترک بین مشتری‌ها و دستگاه‌ها، باید سایت به پایگاه داده و ورود امن مدیر متصل شود.</p>
+</div></div>
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeCart()"><div class="modal">
+ <div class="modal-head"><h2>سبد خرید</h2><button class="close" onclick="closeCart()">بستن</button></div>
+ <div id="cartList" class="cart-list"></div><div class="total"><span>جمع کل</span><span id="total">۰ تومان</span></div>
+ <h3>اطلاعات سفارش</h3>
+ <label class="field">نام و نام خانوادگی<input id="customer" placeholder="نام شما"></label>
+ <label class="field">شماره تماس<input id="phone" inputmode="tel" placeholder="09xxxxxxxxx"></label>
+ <label class="field">آدرس تحویل<textarea id="address" rows="2" placeholder="آدرس کامل"></textarea></label>
+ <button class="submit" onclick="submitOrder()">ثبت سفارش آزمایشی</button>
+ <p class="note">این نسخه نمایشی است؛ سفارش‌ها هنوز به فروشگاه ارسال یا ذخیره نمی‌شوند. برای دریافت واقعی سفارش باید سامانه ثبت سفارش و روش ارتباطی فروشگاه متصل شود.</p>
+</div></div>
+<script>
+const products=[
+{id:1,name:'برنج طارم ایرانی',cat:'ایرانی',desc:'خوش‌عطر و مناسب مصرف روزانه',price:185000,unit:'هر کیلو',emoji:'🌾',tag:'پیشنهاد فروشگاه'},
+{id:2,name:'برنج هاشمی',cat:'ایرانی',desc:'دانه‌بلند و خوش‌پخت',price:210000,unit:'هر کیلو',emoji:'🍚',tag:'محبوب'},
+{id:3,name:'برنج فجر',cat:'ایرانی',desc:'انتخابی اقتصادی برای خانواده',price:145000,unit:'هر کیلو',emoji:'🌾',tag:''},
+{id:4,name:'برنج پاکستانی',cat:'خارجی',desc:'مناسب پخت انواع غذا',price:125000,unit:'هر کیلو',emoji:'🍚',tag:''}
+];
+let cart={},category='همه';
+const fa=n=>Number(n).toLocaleString('fa-IR');
+function getProfile(){try{return JSON.parse(localStorage.getItem('maedeh_profile')||'null')}catch(e){return null}}
+function openProfile(){
+const u=getProfile()||{};
+document.getElementById('profileName').value=u.name||'';
+document.getElementById('profilePhone').value=u.phone||'';
+document.getElementById('profileAddress').value=u.address||'';
+document.getElementById('profileNote').value=u.note||'';
+document.getElementById('profileStatus').textContent='';
+document.getElementById('profileOverlay').style.display='flex';
+}
+function closeProfile(){document.getElementById('profileOverlay').style.display='none'}
+function saveProfile(){
+const name=document.getElementById('profileName').value.trim();
+const phone=document.getElementById('profilePhone').value.trim();
+const address=document.getElementById('profileAddress').value.trim();
+const note=document.getElementById('profileNote').value.trim();
+if(!name||!/^09\\d{9}$/.test(phone)||!address){alert('نام، شماره همراه ۱۱ رقمی و آدرس را کامل وارد کن.');return}
+localStorage.setItem('maedeh_profile',JSON.stringify({name,phone,address,note}));
+document.getElementById('profileStatus').textContent='اطلاعات در این مرورگر ذخیره شد.';
+}
+function loadProducts(){try{const saved=localStorage.getItem('maedeh_products');if(saved)products.splice(0,products.length,...JSON.parse(saved));}catch(e){}}
+function saveProducts(){try{localStorage.setItem('maedeh_products',JSON.stringify(products));}catch(e){}}
+function openAdmin(){loadProducts();drawAdmin();document.getElementById('adminOverlay').style.display='flex'}
+function closeAdmin(){document.getElementById('adminOverlay').style.display='none'}
+function drawAdmin(){
+document.getElementById('adminProducts').innerHTML=products.map(p=>`<div class="cart-item" style="display:block"><b>${p.name}</b><label class="field">قیمت (تومان)<input id="price${p.id}" type="number" min="0" value="${p.price}"></label><button class="add" onclick="updatePrice(${p.id})">ذخیره قیمت</button></div>`).join('');
+}
+function updatePrice(id){const v=Number(document.getElementById('price'+id).value);if(!v||v<0){alert('قیمت معتبر وارد کن.');return}products.find(p=>p.id===id).price=v;saveProducts();render();drawAdmin();alert('قیمت در این مرورگر ذخیره شد.')}
+function addProduct(){
+const name=document.getElementById('newName').value.trim(),desc=document.getElementById('newDesc').value.trim(),price=Number(document.getElementById('newPrice').value),cat=document.getElementById('newCat').value;
+if(!name||!desc||!price||price<0){alert('اطلاعات محصول را کامل وارد کن.');return}
+products.push({id:Date.now(),name,cat,desc,price,unit:'هر کیلو',emoji:'🌾',tag:''});saveProducts();render();drawAdmin();
+document.getElementById('newName').value='';document.getElementById('newDesc').value='';document.getElementById('newPrice').value='';
+}
+function render(){
+let q=document.getElementById('search').value.trim();
+let list=products.filter(p=>(category==='همه'||p.cat===category||(category==='محبوب'&&p.tag))&&(p.name.includes(q)||p.desc.includes(q)));
+document.getElementById('productGrid').innerHTML=list.map(p=>`<article class="card"><div class="photo"><span>${p.emoji}</span>${p.tag?`<span class="tag">${p.tag}</span>`:''}</div><div class="details"><h3>${p.name}</h3><div class="desc">${p.desc}</div><div class="price-row"><div class="price">${fa(p.price)} تومان <small>/ ${p.unit}</small></div><button class="add" onclick="add(${p.id})">افزودن به سبد</button></div></div></article>`).join('')||'<p>محصولی پیدا نشد.</p>';
+}
+function setCategory(c,b){category=c;document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');render()}
+function add(id){cart[id]=(cart[id]||0)+1;updateCount()}
+function updateCount(){document.getElementById('count').textContent=fa(Object.values(cart).reduce((a,b)=>a+b,0))}
+function openCart(){
+const u=getProfile()||{};
+document.getElementById('customer').value=u.name||'';
+document.getElementById('phone').value=u.phone||'';
+document.getElementById('address').value=u.address||'';
+document.getElementById('overlay').style.display='flex';drawCart()
+}
+function closeCart(){document.getElementById('overlay').style.display='none'}
+function change(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];updateCount();drawCart()}
+function drawCart(){
+let items=Object.entries(cart);
+document.getElementById('cartList').innerHTML=items.length?items.map(([id,n])=>{let p=products.find(x=>x.id==id);return `<div class="cart-item"><div><b>${p.name}</b><br><small>${fa(p.price)} تومان</small></div><div class="qty"><button onclick="change(${id},-1)">−</button>${fa(n)}<button onclick="change(${id},1)">+</button></div></div>`}).join(''):'سبد خرید خالی است.';
+let total=items.reduce((s,[id,n])=>s+products.find(p=>p.id==id).price*n,0);
+document.getElementById('total').textContent=fa(total)+' تومان';
+}
+function submitOrder(){
+if(!Object.keys(cart).length){alert('سبد خرید خالی است.');return}
+if(!document.getElementById('customer').value||!document.getElementById('phone').value||!document.getElementById('address').value){alert('لطفاً اطلاعات سفارش را کامل کن.');return}
+alert('این نسخه فقط نمایشی است و سفارش واقعی ثبت یا ارسال نشد. برای فعال‌سازی ثبت سفارش باید سایت به سامانه سفارش متصل شود.');
+}
+document.getElementById('search').addEventListener('keydown',e=>{if(e.key==='Enter')render()});
+loadProducts();
+render();
+</script>
+</body></html>
